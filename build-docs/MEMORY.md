@@ -22,3 +22,31 @@
 
 - 2026-12-04: Plan approved. #6 (loopback XFF) goes to SECURITY.md known risks: separating Caddy/cloudflared from a bot shell on loopback needs a proxy secret in every deploy.
 - 2026-12-04: #8a (HTML copy CSP) and #8b (`%` in .cmd launch) not fixed: #8a breaks interactive agent pages opened in a browser; #8b grants nothing beyond the terminal grant it requires, and refusing `%` breaks URL-encoded args.
+
+## GST team + learn-from-failures (2026-12-04)
+- Spec: `gst_team.md` ("Mossbot" in it = OpenMausBot). Design `features/learn-from-failures.md` APPROVED by user, all four recommendations included:
+  lessons always owner-approved (even at Full access); GST dept has self-written skills off; per-bot folders with A0 copying files (C.3 hiding); A8 on another provider + CA spot-check of the first two live months.
+- Sirah OS = the spec's "custom software". Read-only, always. Data comes from its database (user provides access) exported to the Section 2 CSVs.
+- Sending data to AI providers is accepted, but only what each step needs ("be specific"): minimal columns, one period, per-bot file lists.
+- 2026-12-04: GST work lives inside this repo under `gst/`, not a new repo (user). Business data git-ignored.
+- Sirah OS source: `Desktop/work/SirahOS` (remote riyazlive04/SirahOS). PostgreSQL 16 in docker-compose on a VPS; host `db` is reachable only inside that docker network.
+- Sirah gaps for GST (schema read 2026-12-04): invoices have no invoice date (only createdAt), no SAC, no stored tax split, one gstRate per invoice, no CRN/DBN/ADV or export fields; amounts are Float and tax rounding differs between Sirah modules. Expenses have no vendor name/GSTIN, bill no or GST amounts, and categories don't match Section 2. Multi-tenant: every view must filter on the user's companyId.
+- 2026-12-04: user pasted Sirah's production DATABASE_URL and JWT secrets in chat. Not stored anywhere; advised rotation and a read-only role instead.
+- 2026-12-04: Path chosen: fix Sirah OS (master prompt `build-docs/sirah-gst-master-prompt.md`), meanwhile run in interim data mode (`gst/INTERIM_DATA_MODE.md`): sales from `gst.sales_v`, ITC from GSTR-2B only.
+- 2026-12-04: Bots run on this laptop (OpenMausBot at 127.0.0.1:8799). Team created with `omb team apply gst/gst-team.yaml`; bot folders and period data in `C:\Users\mas20\GST` (outside git).
+- Export: the owner runs `ssh` with a forced-command key (`gst/sirah/export.sh`); no bot holds DB or SSH access.
+- Bot skill writes are blocked per bot with a tools deny (`mcp:agents:skill_manage`), not the global switch, which would change the user's other bots. Native file tools can still edit a skill file on disk (known limit).
+- A8 runs on `grokBuild/grok-4.7` at approval Ask (Grok Build has no Accept-edits mode).
+- Sirah also: invoice numbers are counted across all tenants and reset on 1 Jan, not 1 Apr; issued invoices can be edited and hard-deleted. Both are covered in the master prompt.
+- Open: secret rotation done?; owner's companies.id; default SAC and contract nature for config; calculator (feature 1) not built yet.
+
+## Social marketing team (2026-12-04, plan drafted, not approved)
+- Ask: bots run daily social posting from the owner's content plan ("article by Claude", not shared yet); LinkedIn posts need their first comment posted automatically. Platforms: LinkedIn, Instagram, YouTube now; Reddit and X planned.
+- Composio LinkedIn toolkit (read 2026-12-04): has create post + `LINKEDIN_CREATE_COMMENT_ON_POST`, but no tool listing own posts and no triggers. So posts scheduled in LinkedIn's own scheduler can't be detected; proposed: the Publisher bot posts and comments itself. Needs owner's agreement.
+- X needs the owner's own X developer app (Composio managed creds removed Feb 2026); OpenMausBot marks X self-host only. Instagram needs Business/Creator + public media URLs.
+- Open: the content plan article; planner source; personal profile vs company page on LinkedIn; posting slots; media location/host; Reddit volume and subreddits; repo folder (`social/`) vs elsewhere.
+- 2026-12-04 decisions: bot posts LinkedIn posts itself, then comments (owner agreed). Product is Auratel by Sirah Digital ("Oracle" in chat was voice typing). Source: `sellbird/build-docs/content-pack/` (planner data `planner-source/posts.js`, 71 posts 26 Nov–28 Jan, files in `schedule/`; public planner artifact LJVmKpSg7YvD5GVgNfytJE). New posters must follow Auratel's design system → Designer bot S5 with HTML/SVG templates rendered to PNG (AI image models garble text and drift off-brand).
+- 2026-12-04 refused: multiple Reddit accounts + bots commenting to fake buzz (sockpuppets: Reddit content policy, FTC fake-review/testimonial rule, ban risk to brand account and domain). Offered: one disclosed brand account, own subreddit, AMA, drafted replies to real users, Reddit ads.
+- Design system already exists as code: `content-pack/src/*.html` + `poster.css` tokens + `render.mjs` (headless Chrome → PNG, checks Inter loaded and fit); rules in content-pack `README.md` and `100-POSTER-CONCEPTS.md`. Designer bot reuses this; no AI-image posters.
+- Planner rules: LinkedIn = founder profile 9:30 IST, link in first comment; IG 19:00, link in bio; YouTube Thu 18:00. Some notes need the owner (tags/@mentions, pins, collaborators, Story stickers, end screens, "only after deploy").
+- 2026-12-04: no connectors (owner). All platforms via S2's signed-in OpenMausBot browser profile; owner signs in once, handles 2FA/checkpoints. Risk told and accepted: platform terms forbid automation, founder's LinkedIn could be restricted. Don't ask the owner about connectors again.

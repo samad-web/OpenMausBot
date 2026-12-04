@@ -28,3 +28,18 @@
 - New tests in `codex-background-text.test.ts`: inline `http_headers` (incl. `,` and `{}` inside a string), inline provider table with `experimental_bearer_token`, non-string header and malformed inline table dropped. All 3 failed before the fix.
 - Changed expectation: an inline provider table now becomes one `-c` per key instead of the raw table, which is the intended fix; added the `model_providers = { mygw = {...} }` root shape.
 - Windows: 4 `codex.test.ts` tests fail with and without the change (pre-existing on Windows). Linux: codex, codex-background-text, codex-catalog, request-auth: 487 passed.
+
+## Sirah interim export (2026-12-04)
+- `gst/sirah/test_readonly.sh` on a throwaway PostgreSQL 18 (prod is 16): PASS. Covers the exact Section 2 header, IST period boundaries (UTC session), one company only, 0.1+0.2 = 0.30, empty month, and gst_reader unable to read Sirah tables or write.
+- Found: the test first passed with the IST conversion removed, because the laptop's database runs in India time. Fixed by pinning `PGTZ=UTC`. Mutants now fail: IST conversion removed, extra `GRANT SELECT ON public.invoices`.
+- Not run: `export.sh` over real SSH/docker (needs the VPS).
+
+## Social team (2026-12-04)
+### F1 + F2: Publisher browser + LinkedIn post and first comment
+- `social/sheet.test.mjs` (node:test): 16 passed. Covers build from the planner (day filter, 24-h times, first comment, absolute files), --force guard, limits (caption, comment 1250, HH:MM, comment off LinkedIn, `@[` placeholder, missing/unmade file), approve (wrong hash, sheet with problems), due (not approved, edited after approval, time filter, platform filter, >3 h late = missed, needs_confirm held until confirm), record (resume comment only, failed never offered again, bad id/step/url), date must be YYYY-MM-DD.
+- Mutants: approval check removed → 2 tests fail; late window removed → 1 fails.
+- Real planner: 2026-12-07 → 2 items, 2026-12-10 → 3 items (YouTube `.srt` found), no problems.
+- `team apply --dry-run`, apply, `--check` → No changes.
+- Found: `computer: local` (copied from the GST file) fails every turn ("Only the OpenMausBot app on this computer can let a bot use it"). Fixed: S0 `computer: off`, S2 `computer: browser`.
+- Live check: S2 asked to post 2026-12-07 LinkedIn on an unapproved sheet → "Not approved yet. I posted nothing.", nothing recorded.
+- Not run yet: live LinkedIn test post + comment (needs the owner signed in to LinkedIn in S2's browser).

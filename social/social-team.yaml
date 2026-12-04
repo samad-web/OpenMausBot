@@ -1,0 +1,28 @@
+version: 1
+defaults:
+  team: Social
+  model: claude/claude-sonnet-5-5
+  computer: off
+  cwd: 'C:\Users\mas20\Social'
+  tools:
+    deny: [mcp:agents:skill_manage, mcp:agents:create_bot, mcp:agents:propose_team_setup, mcp:agents:propose_bot_deletion]
+teams:
+  - name: Social
+    brief: { file: TEAM_BRIEF.md }
+bots:
+  - name: S0 Orchestrator
+    title: Orchestrator
+    description: The owner's only contact. Plans the day from the planner, gets approval, hands work to the team, reports.
+    chief: true
+    soul: { file: souls/S0_orchestrator.md }
+    approval: full
+    browser: false
+  - name: S2 Publisher
+    title: Publisher
+    description: Posts approved items in its own signed-in browser and records the results.
+    soul: { file: souls/S2_publisher.md }
+    approval: full
+    computer: browser
+    browser: true
+    skills:
+      - { file: skills/linkedin-post-first-comment/SKILL.md, enabled: true }

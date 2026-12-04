@@ -4,7 +4,7 @@
 Give the Publisher signed-in access to each platform through its own built-in browser. No Composio connectors and no developer apps (owner's decision, 2026-12-04).
 
 ## Setup
-- One OpenMausBot browser profile, **Social**, assigned only to S2 Publisher (bot Browser panel). Owner signs in once to LinkedIn (founder), Instagram, YouTube Studio, X and Reddit in it. Bot never types passwords, OTPs or CAPTCHAs.
+- One OpenMausBot browser profile, **Social** (Built-in), shared by S2 Publisher and S3 Community Manager (bot Browser tab). Owner signs in once to LinkedIn (founder), Instagram, YouTube Studio, X and Reddit in it. Bot never types passwords, OTPs or CAPTCHAs.
 - Google refuses sign-in in the automated browser; for YouTube Studio the profile uses **My Chrome** (owner's Chrome with remote debugging) if the built-in sign-in fails.
 - File uploads: the browser driver takes absolute paths (`server/browser/cdp/files.ts`), so media goes straight from `content-pack/schedule/`. No media host.
 - Signed-in sites and Sign out are under Settings → Browser profiles.
@@ -14,7 +14,7 @@ Give the Publisher signed-in access to each platform through its own built-in br
 |---|---|---|
 | S2 Publisher | Social profile (signed in) | Only bot that can act as the owner |
 | S0, S1, S5 | off | Read files, write files, render posters |
-| S3 Community Manager (phase 4) | guest profile, read-only pages | Finds threads; never signed in |
+| S3 Community Manager | Social profile (shared with S2) | Replies to comments, DMs, mentions; one browser at a time, so it waits while S2 posts |
 
 ## Risks the owner accepted
 - LinkedIn's and Instagram's terms forbid automated posting; an account (the founder's profile) can be checkpointed or restricted.

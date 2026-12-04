@@ -33,7 +33,7 @@ bots:
     soul: { file: souls/S2_publisher.md }
     approval: full
     computer: browser
-    browser: true
+    browser: { enabled: true, profile: profile-ccfb5eca82264905a8e6380bf84460b7 }
     skills:
       - { file: skills/linkedin-post-first-comment/SKILL.md, enabled: true }
       - { file: skills/publish-instagram/SKILL.md, enabled: true }
@@ -46,7 +46,7 @@ bots:
     soul: { file: souls/S3_community.md }
     approval: full
     computer: browser
-    browser: true
+    browser: { enabled: true, profile: profile-ccfb5eca82264905a8e6380bf84460b7 }
     skills:
       - { file: skills/community-manager/SKILL.md, enabled: true }
   - name: S5 Designer

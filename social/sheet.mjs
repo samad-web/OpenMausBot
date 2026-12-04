@@ -1,9 +1,9 @@
 // Day sheets for the social team: build from the Auratel planner, check, approve, list what is due, record results.
 // Usage: node sheet.mjs <build|check|hash|approve|confirm|due|record|status> <YYYY-MM-DD> [args]
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const PLATFORMS = { li: "linkedin", ig: "instagram", yt: "youtube" };
@@ -36,24 +36,48 @@ export function to24(time) {
   return `${String(h).padStart(2, "0")}:${m[2]}`;
 }
 
+const captionsFor = (file) => {
+  const srt = file.replace(/\.mp4$/i, ".srt");
+  return /\.mp4$/i.test(file) && existsSync(srt) ? srt : "";
+};
+
 export function buildItems(posts, date, pack) {
-  return posts.filter((p) => p.date === date).map((p) => {
+  return posts.filter((p) => p.date === date).flatMap((p) => {
     const file = join(pack, ...String(p.file).split("\\"));
-    const srt = file.replace(/\.mp4$/i, ".srt");
-    return {
+    const item = {
       id: p.id,
       platform: PLATFORMS[p.p] ?? p.p,
       time: to24(p.time) ?? p.time,
       title: p.title,
       files: [file],
-      captions_file: /\.mp4$/i.test(file) && existsSync(srt) ? srt : "",
+      captions_file: captionsFor(file),
       caption: p.cap ?? "",
       first_comment: p.comment ?? "",
       note: p.note ?? "",
       make: Boolean(p.make),
       needs_confirm: "",
     };
+    const ep = /^yt-ep(\d\d)$/.exec(p.id);
+    return ep ? episodeItems(item, date, ep[1], dirname(file)) : [item];
   });
+}
+
+// File names follow content-pack/YOUTUBE-AGENT-BRIEF.md §3, whose slugs differ from the planner's; the text comes later from YOUTUBE-EPISODES.md.
+export function episodeItems(item, date, nn, dir) {
+  const names = existsSync(dir) ? readdirSync(dir) : [];
+  const find = (re) => names.find((n) => re.test(n));
+  const video = find(new RegExp(`^${date}-yt-ep${nn}-.+(?<!-short)\\.mp4$`, "i"));
+  if (!video) return [item];
+  const at = (n) => join(dir, n);
+  const thumb = find(new RegExp(`^${date}-yt-ep${nn}-thumb\\.jpg$`, "i"));
+  const short = find(new RegExp(`^${date}-yt-ep${nn}-.+-short\\.mp4$`, "i"));
+  const reel = find(new RegExp(`^${date}-ig-ep${nn}-.+-reel\\.mp4$`, "i"));
+  const cover = find(new RegExp(`^${date}-ig-ep${nn}-cover\\.jpg$`, "i"));
+  const blank = { title: "", caption: "", first_comment: "", captions_file: "", make: true, needs_confirm: "", note: `Episode ${nn}: text from YOUTUBE-EPISODES.md.` };
+  const items = [{ ...item, files: [at(video), ...(thumb ? [at(thumb)] : [])], captions_file: captionsFor(at(video)) }];
+  if (short) items.push({ ...blank, id: `${item.id}-short`, platform: "youtube", time: item.time, files: [at(short)] });
+  if (reel) items.push({ ...blank, id: `ig-ep${nn}`, platform: "instagram", time: "19:00", files: [at(reel), ...(cover ? [at(cover)] : [])] });
+  return items;
 }
 
 export const videoTitle = (title) => String(title).replace(/^YouTube( Short)? · /, "");
@@ -76,6 +100,7 @@ export function check(items) {
     const files = Array.isArray(it.files) ? it.files : [];
     if (NEEDS_MEDIA.has(it.platform) && !files.length) problems.push(`${at} ${it.platform} needs an image or video`);
     for (const f of files) if (!existsSync(f)) problems.push(`${at} file missing: ${f}${it.make ? " (not made yet)" : ""}`);
+    if (it.platform === "youtube" && !videoTitle(it.title ?? "").trim()) problems.push(`${at} YouTube title missing`);
     if (it.platform === "youtube" && [...videoTitle(it.title)].length > 100) problems.push(`${at} YouTube title over 100 characters`);
     if (it.platform === "instagram" && (it.caption.match(/#[\p{L}\p{N}_]+/gu) ?? []).length > 30) problems.push(`${at} more than 30 hashtags`);
     if (it.platform === "reddit") {

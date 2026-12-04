@@ -64,3 +64,9 @@
 - Live rehearsal 2026-12-07: S0 → S1 added `obj2-x` (12:00) and `obj2-rd` (18:00, r/Auratel) → `SHEET check` clean, hash 6f31aa6e61e5 → preview to General → General's Telegram send failed (not set up) → preview in the app chat.
 - Automations verified in `routines.json`: Post 09:30/12:00/13:00/18:00/19:00/20:00 (S2), Community sweep cron `0 9-21 * * *` (S3), morning 07:30 + digest 21:00 (S0).
 - Not run: any live post, reply or DM (no platform sign-ins yet); Telegram live.
+
+### Episode posting (2026-12-04)
+- `sheet.test.mjs` +4 (production names found despite planner slug; Short + Reel items; not made → "not made yet"; Short alone isn't the video; added items fail check until filled): 24 passed. All suites: 38 passed. Lint clean.
+- Real build of 2026-12-10 into a scratch folder: `yt-ep01` (mp4 + thumb, srt), `yt-ep01-short`, `ig-ep01` (reel + cover) besides the two posters.
+- Found while wiring: `publish-instagram` checked for "Auratel's account", but the signed-in account is `sirah_digital` → every IG post would have stopped. Fixed in the skill.
+- Rehearsal 2026-12-10 (S0, nothing sent): ep 1 READY → title, description + footer, tags, Short title/description, Reel caption + hashtags copied exactly; check clean; hash 3ef2f8add5dc. Rehearsal sheet deleted afterwards so the real morning builds from the current posting sheet.

@@ -7,9 +7,10 @@ description: Publish one approved Instagram item (photo, carousel or Reel) from 
 
 Instagram changes its screens often: follow each step's goal and check, not a fixed button position.
 
-1. **Account.** Open https://www.instagram.com/. Check the profile in the menu is Auratel's account. Login page or "suspicious activity" screen → stop the item.
+1. **Account.** Open https://www.instagram.com/. Check the profile in the menu is the Instagram account the team brief names (`sirah_digital`); any other account → stop the item. Login page or "suspicious activity" screen → stop the item.
 2. **Not already posted.** Open the profile grid. A post from today whose caption starts like this item's → record its URL (step 6) and stop.
 3. **Create.** Click **Create** (+) → **Post**. Upload the item's `files` by absolute path through the file input, in order (a carousel keeps the order; a `.mp4` becomes a Reel).
+   - Reel with cover (files are one `.mp4` and one `…-cover.jpg`, note "Reel with cover"): upload only the `.mp4` as the Reel, then in its cover option upload the `.jpg` from the computer. No cover upload offered → keep the default frame and tell S0. Never post the cover as a second slide.
    - Crop: **Original** (or 4:5 for 1080×1350 posters, 1:1 for square). Never crop away text.
    - Reel: if the note names a cover frame time, set the cover to that frame if offered; otherwise keep the default and tell S0.
 4. **Caption.** Paste `caption` exactly (line breaks, emoji and hashtags kept). If the note asks for collaborators and the web offers "Add collaborators", add exactly those accounts; otherwise list it as an owner step. Leave other advanced settings alone.

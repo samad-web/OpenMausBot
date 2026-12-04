@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { run, to24 } from "./sheet.mjs";
+import { check, episodeItems, run, to24 } from "./sheet.mjs";
 
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), "social-"));
@@ -219,4 +219,43 @@ test("check: the YouTube title is the planner title without its 'YouTube ·' lab
   sheet.items.at(-1).title = `YouTube Short · ${"t".repeat(101)}`;
   writeFileSync(f.sheetFile, JSON.stringify(sheet));
   assert.match(f.call("check").problems.join("\n"), /a-yt: YouTube title over 100/);
+});
+
+function episodeDir(names) {
+  const dir = mkdtempSync(join(tmpdir(), "ep-"));
+  for (const n of names) writeFileSync(join(dir, n), "x");
+  return dir;
+}
+const planned = (dir) => ({ id: "yt-ep02", platform: "youtube", time: "18:00", title: "How to use Auratel #2 · From call to transcript", files: [join(dir, "2026-12-17-yt-ep02-call-to-transcript.mp4")], captions_file: "", caption: "Old text", first_comment: "", note: "", make: true, needs_confirm: "" });
+
+test("episode: files are found by the production names even when the planner's slug differs; Short and Reel become their own items", () => {
+  const dir = episodeDir(["2026-12-17-yt-ep02-transcripts.mp4", "2026-12-17-yt-ep02-transcripts.srt", "2026-12-17-yt-ep02-transcripts-short.mp4", "2026-12-17-yt-ep02-thumb.jpg", "2026-12-17-ig-ep02-transcripts-reel.mp4", "2026-12-17-ig-ep02-cover.jpg"]);
+  const [video, short, reel, ...rest] = episodeItems(planned(dir), "2026-12-17", "02", dir);
+  assert.deepEqual(rest, []);
+  assert.deepEqual([video.id, video.platform, video.time], ["yt-ep02", "youtube", "18:00"]);
+  assert.deepEqual(video.files, [join(dir, "2026-12-17-yt-ep02-transcripts.mp4"), join(dir, "2026-12-17-yt-ep02-thumb.jpg")]);
+  assert.equal(video.captions_file, join(dir, "2026-12-17-yt-ep02-transcripts.srt"));
+  assert.deepEqual([short.id, short.platform, short.time, short.files], ["yt-ep02-short", "youtube", "18:00", [join(dir, "2026-12-17-yt-ep02-transcripts-short.mp4")]]);
+  assert.deepEqual([reel.id, reel.platform, reel.time, reel.files], ["ig-ep02", "instagram", "19:00", [join(dir, "2026-12-17-ig-ep02-transcripts-reel.mp4"), join(dir, "2026-12-17-ig-ep02-cover.jpg")]]);
+});
+
+test("episode: not made yet keeps the planner item, so check reports it as not made", () => {
+  const dir = episodeDir(["2026-12-17-yt-ep02-thumb.jpg", "2026-12-10-yt-ep01-setup.mp4"]);
+  const items = episodeItems(planned(dir), "2026-12-17", "02", dir);
+  assert.equal(items.length, 1);
+  assert.match(check(items).join("\n"), /yt-ep02: file missing: .*call-to-transcript\.mp4 \(not made yet\)/);
+});
+
+test("episode: a Short alone is never taken for the main video", () => {
+  const dir = episodeDir(["2026-12-17-yt-ep02-transcripts-short.mp4"]);
+  assert.deepEqual(episodeItems(planned(dir), "2026-12-17", "02", dir).map((i) => i.id), ["yt-ep02"]);
+});
+
+test("episode: the added Short and Reel fail check until their text is filled in", () => {
+  const dir = episodeDir(["2026-12-17-yt-ep02-transcripts.mp4", "2026-12-17-yt-ep02-transcripts-short.mp4", "2026-12-17-ig-ep02-transcripts-reel.mp4"]);
+  const problems = check(episodeItems(planned(dir), "2026-12-17", "02", dir)).join("\n");
+  assert.match(problems, /yt-ep02-short: empty caption/);
+  assert.match(problems, /yt-ep02-short: YouTube title missing/);
+  assert.match(problems, /ig-ep02: empty caption/);
+  assert.doesNotMatch(problems, /yt-ep02: /);
 });

@@ -12,3 +12,4 @@
 - F3b `feat(telegram-bridge)`: `social/telegram.mjs` (setup, pair, send, listen) + tests; S0 talks to the owner on Telegram; logon-task installer.
 - `feat(chain-of-command)`: General (MausBot) as the owner's only contact, in charge of GST and Social; Telegram bridge → General; S0 and GST report through General; computer settings fixed.
 - `feat(social-media-management)`: X/Reddit/IG/YouTube checks in SHEET; S1 Copywriter, S3 Community Manager (`engage.mjs` + tests), S5 Designer; publish skills for Instagram, YouTube, X, Reddit; posting at every planner time; hourly community sweep.
+- `feat(episode-posting)`: episode video, Short and Reel from the production brief's files and the READY posting-sheet text; IG account check fixed.

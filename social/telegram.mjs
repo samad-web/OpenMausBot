@@ -1,4 +1,4 @@
-// Telegram link between the owner and S0 Orchestrator.
+// Telegram link between the owner and General (the MausBot bot).
 // Usage: node telegram.mjs setup <bot-token> | pair | send <text> [--photo <file>]... | listen
 import { execFile } from "node:child_process";
 import { randomInt } from "node:crypto";
@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { paths } from "./sheet.mjs";
 
 const TEXT_LIMIT = 4096; // Telegram sendMessage limit
-const ORCHESTRATOR = "S0 Orchestrator";
+const OWNER_CONTACT = "MausBot";
 const CLI = fileURLToPath(new URL("../server/openmausbot.ts", import.meta.url));
 
 export function chunk(text, limit = TEXT_LIMIT) {
@@ -65,10 +65,14 @@ export async function send(text, photos = [], { env = process.env, fetchImpl = f
   return { sent: parts.length, photos: photos.length };
 }
 
+// The CLI takes a send id of 16-80 letters, digits, - or _; the same id never sends twice.
+export const sendIdFor = (updateId) => `telegram-update-${updateId}`;
+
 function forward(text, updateId) {
   return new Promise((resolve, reject) => {
-    execFile(process.execPath, ["--experimental-strip-types", CLI, "send", ORCHESTRATOR, "--send-id", `tg-${updateId}`, "--text", `[Telegram] ${text}`],
-      { windowsHide: true, timeout: 120_000 }, (error, _stdout, stderr) => (error ? reject(new Error(stderr || error.message)) : resolve()));
+    execFile(process.execPath, ["--experimental-strip-types", CLI, "send", OWNER_CONTACT, "--send-id", sendIdFor(updateId), "--text", `[Telegram] ${text}`],
+      // Node 24.18.1 on Windows can abort with a libuv assertion after the CLI printed "Sent to"; the message went, so that line decides.
+      { windowsHide: true, timeout: 120_000 }, (error, stdout, stderr) => (/^Sent to /m.test(stdout) || !error ? resolve() : reject(new Error(stderr || error.message))));
   });
 }
 
@@ -84,7 +88,7 @@ async function listen(env) {
   console.log("Waiting until Telegram is set up and paired");
   const config = await pairedConfig(env);
   let offset = config.offset ?? 0, wait = 1000;
-  console.log(`Listening for the owner's Telegram messages → ${ORCHESTRATOR}`);
+  console.log(`Listening for the owner's Telegram messages → ${OWNER_CONTACT}`);
   for (;;) {
     try {
       const updates = await api(config.token, "getUpdates", { offset, timeout: 50, allowed_updates: ["message"] });
@@ -116,7 +120,7 @@ async function pair(env) {
     const match = updates.find((u) => u.message?.chat?.type === "private" && u.message.text?.trim() === code);
     if (match) {
       saveConfig(env, { ...config, chat_id: match.message.chat.id, offset });
-      await api(config.token, "sendMessage", { chat_id: match.message.chat.id, text: "Paired. Messages here now go to the Orchestrator." });
+      await api(config.token, "sendMessage", { chat_id: match.message.chat.id, text: "Paired. Messages here now go to General." });
       return { paired: match.message.chat.id };
     }
   }

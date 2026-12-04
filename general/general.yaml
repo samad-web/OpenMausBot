@@ -1,0 +1,10 @@
+version: 1
+bots:
+  - name: MausBot
+    title: General
+    computer: browser
+    chief: true
+    manages: [GST, Social]
+    soul: { file: soul.md }
+    skills:
+      - { file: skills/owner-contact/SKILL.md, enabled: true }

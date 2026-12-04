@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { chunk, fromOwner, nextOffset, send } from "./telegram.mjs";
+import { chunk, fromOwner, nextOffset, send, sendIdFor } from "./telegram.mjs";
 
 const OWNER = 111;
 const update = (id, chatId, text) => ({ update_id: id, message: { chat: { id: chatId, type: "private" }, text } });
@@ -68,4 +68,8 @@ test("send: a Telegram error is reported, not swallowed", async () => {
   const env = setupData({ token: "1:abc", chat_id: OWNER });
   const fetchImpl = async () => ({ status: 403, json: async () => ({ ok: false, description: "Forbidden: bot was blocked by the user" }) });
   await assert.rejects(send("x", [], { env, fetchImpl }), /blocked by the user/);
+});
+
+test("sendIdFor: the CLI accepts it (16-80 letters, digits, - or _) for small and large update ids", () => {
+  for (const id of [1, 123456789, 9007199254740991]) assert.match(sendIdFor(id), /^[A-Za-z0-9_-]{16,80}$/);
 });

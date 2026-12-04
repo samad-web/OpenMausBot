@@ -20,5 +20,5 @@ The owner talks to one bot only: General (the MausBot bot), on Telegram. Every t
 - A Chief's question General can answer from files → answered without bothering the owner.
 
 ## Acceptance criteria
-- Connection check from General reaches every bot; every member answers (A8 needs Grok Build signed in).
+- Connection check from General reaches every bot; every member answers.
 - Rehearsal: S0 morning step → S1 adds X/Reddit items → preview to General → General relays (app chat while Telegram isn't paired).

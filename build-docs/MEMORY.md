@@ -36,7 +36,7 @@
 - 2026-12-04: Bots run on this laptop (OpenMausBot at 127.0.0.1:8799). Team created with `omb team apply gst/gst-team.yaml`; bot folders and period data in `C:\Users\mas20\GST` (outside git).
 - Export: the owner runs `ssh` with a forced-command key (`gst/sirah/export.sh`); no bot holds DB or SSH access.
 - Bot skill writes are blocked per bot with a tools deny (`mcp:agents:skill_manage`), not the global switch, which would change the user's other bots. Native file tools can still edit a skill file on disk (known limit).
-- A8 runs on `grokBuild/grok-4.7` at approval Ask (Grok Build has no Accept-edits mode).
+- 2026-12-04: owner has no Grok account, so A8 moved to `claude/claude-opus-5-5`, Accept edits (rest of GST is Sonnet: a different model, same provider). Not OpenCode Go: its models are free previews whose providers may keep prompts, and A8 reads client GST data. Independence now rests on the CA spot-check of the first two live months.
 - Sirah also: invoice numbers are counted across all tenants and reset on 1 Jan, not 1 Apr; issued invoices can be edited and hard-deleted. Both are covered in the master prompt.
 - Open: secret rotation done?; owner's companies.id; default SAC and contract nature for config; calculator (feature 1) not built yet.
 
@@ -56,4 +56,5 @@
 - 2026-12-04 (owner): General (MausBot) is the only bot that talks to the owner; Chiefs S0 and A0 report to General; members to their Chief. Telegram bridge targets MausBot. MausBot switched `computer: local → browser` (local fails on CLI/Telegram-started turns). GST bots fixed the same way (`computer: off`/`browser`).
 - 2026-12-04 (owner): Social team becomes full social media management: all five platforms posting (S1 writes X/Reddit items, S2 posts) and community management (S3: comments, DMs, mentions, shares). Scope change from "no DMs/auto-replies": S3 auto-replies only within a fact list and policy, escalates the rest; replies to inbound only, caps 10/h 40/day comments, 6/h 20/day DMs per platform.
 - Claude bots crash (exit 0xC0000409) when ~4 start at once on this laptop; Chiefs start at most 2 at a time.
-- Open (owner only): Telegram token + pairing + listener install; "Social" browser profile shared by S2 and S3 with five sign-ins; Grok Build sign-in for A8; r/Auratel must exist for Reddit posts.
+- Open (owner only): Telegram token + pairing + listener install; "Social" browser profile shared by S2 and S3 with five sign-ins; r/Auratel must exist for Reddit posts.
+- 2026-12-04 (owner): film episodes 2–8 (YouTube 17 Dec … 28 Jan) aren't made yet; the owner tells General when they are. Until then their sheet items fail "not made yet" and S0 drops them from the day sheet.

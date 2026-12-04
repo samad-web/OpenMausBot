@@ -139,10 +139,13 @@ export function run(cmd, date, args, env = process.env) {
       const { items } = sheetOf(dir);
       const approvedFile = join(dir, "approved.json");
       const approved = existsSync(approvedFile) ? readJson(approvedFile).hash : null;
-      if (approved !== hashItems(items)) return { approved: false, due: [], held: [], missed: [] };
+      const platform = args[1];
+      if (approved !== hashItems(items)) {
+        const waiting = items.filter((it) => (!platform || it.platform === platform) && minutes(it.time) <= minutes(now)).map((it) => it.id);
+        return { approved: false, waiting, due: [], held: [], missed: [] };
+      }
       const records = readLines(join(dir, "published.jsonl"));
       const confirmed = new Set(readLines(join(dir, "confirmed.jsonl")).map((c) => c.id));
-      const platform = args[1];
       const out = { approved: true, due: [], held: [], missed: [] };
       for (const it of items) {
         if (platform && it.platform !== platform) continue;

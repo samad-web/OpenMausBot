@@ -100,7 +100,8 @@ test("approve: wrong hash is refused; a sheet with problems is refused", () => {
 test("due: nothing is due before approval", () => {
   const f = fixture();
   buildWithoutUnmadeVideo(f);
-  assert.deepEqual(f.call("due", ["10:00"]), { approved: false, due: [], held: [], missed: [] });
+  assert.deepEqual(f.call("due", ["10:00"]), { approved: false, waiting: ["a-li"], due: [], held: [], missed: [] });
+  assert.deepEqual(f.call("due", ["08:00"]).waiting, []);
 });
 
 test("due: an edit after approval stops everything", () => {

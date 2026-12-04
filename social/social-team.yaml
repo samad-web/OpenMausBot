@@ -15,6 +15,8 @@ bots:
     description: The owner's only contact. Plans the day from the planner, gets approval, hands work to the team, reports.
     chief: true
     soul: { file: souls/S0_orchestrator.md }
+    skills:
+      - { file: skills/daily-run-sheet/SKILL.md, enabled: true }
     approval: full
     browser: false
   - name: S2 Publisher

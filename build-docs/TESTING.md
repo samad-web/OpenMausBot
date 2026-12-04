@@ -43,3 +43,13 @@
 - Found: `computer: local` (copied from the GST file) fails every turn ("Only the OpenMausBot app on this computer can let a bot use it"). Fixed: S0 `computer: off`, S2 `computer: browser`.
 - Live check: S2 asked to post 2026-12-07 LinkedIn on an unapproved sheet → "Not approved yet. I posted nothing.", nothing recorded.
 - Not run yet: live LinkedIn test post + comment (needs the owner signed in to LinkedIn in S2's browser).
+
+### F3: Daily orchestration
+- `sheet.test.mjs` +1 (`due` on an unapproved sheet lists `waiting` items whose time has come, none before): 17 passed.
+- Live: S0 created 4 automations (07:30 plan, 21:00 digest for S0; 09:30 and 13:00 LinkedIn for S2 via `for_bot_id`), saved as daily Asia/Kolkata.
+- Live: 13:00 automation fired at 13:00:00 IST, S2 found no sheet for today → `NOTHING NEW`, nothing posted.
+- Live rehearsal: S0 morning step for 2026-12-07 → correct preview (LinkedIn 09:30 for the bot with caption, first comment, image; Instagram 19:00 under "You post"), `APPROVE c18bb047b2c4` = `SHEET hash`.
+
+### F3b: Telegram bridge
+- `telegram.test.mjs`: 8 passed (paired-chat filter, offset, chunking, refuse before setup/pairing, photo then text to the paired chat only, missing photo sends nothing, Telegram error surfaced).
+- Not run: live Telegram (needs the owner's bot token and pairing). Logon task not installed: registering it was blocked by the permission check; the owner runs `social/install-telegram-listener.ps1`.

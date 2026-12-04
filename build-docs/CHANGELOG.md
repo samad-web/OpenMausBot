@@ -8,3 +8,5 @@
 
 ## feat/social-team
 - F1+F2 `feat(linkedin-first-comment)`: `social/` day-sheet tool (`sheet.mjs`) with tests; Social team (S0 Orchestrator, S2 Publisher) via `social/social-team.yaml`; team brief; LinkedIn post + first comment skill.
+- F3 `feat(social-orchestration)`: S0 `daily-run-sheet` skill (morning preview, APPROVE, confirmations, catch-up, evening digest); `due` reports items waiting for approval; S2 posts only enabled platforms (LinkedIn); automations 07:30/21:00 (S0), 09:30/13:00 (S2).
+- F3b `feat(telegram-bridge)`: `social/telegram.mjs` (setup, pair, send, listen) + tests; S0 talks to the owner on Telegram; logon-task installer.

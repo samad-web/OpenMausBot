@@ -7,7 +7,7 @@ description: Upload and publish one approved YouTube item (video or Short) in Yo
 
 Content pack: `C:\Users\mas20\Desktop\personal_projects\sellbird\build-docs\content-pack\`. Read `YOUTUBE-KIT.md` there when the note points to it (description, tags, thumbnail, pinned comment).
 
-1. **Channel.** Open https://studio.youtube.com/. Check the channel name is Auratel's. Sign-in page → stop the item.
+1. **Channel.** Open https://studio.youtube.com/. Check the channel name is **Auratel**. Another channel → account menu → Switch account → Auratel, then check again. Never act on another channel. Sign-in page → stop the item.
 2. **Not already posted.** Content → Videos: a video from today with this title → record its link (step 7) and stop.
 3. **Upload.** Create → Upload videos → the item's `.mp4` by absolute path.
 4. **Details.**

@@ -4,7 +4,7 @@
 Give the Publisher signed-in access to each platform through its own built-in browser. No Composio connectors and no developer apps (owner's decision, 2026-12-04).
 
 ## Setup
-- One OpenMausBot browser profile, **Social** (Built-in), shared by S2 Publisher and S3 Community Manager (bot Browser tab). Owner signs in once to LinkedIn (founder), Instagram, YouTube Studio, X and Reddit in it. Bot never types passwords, OTPs or CAPTCHAs.
+- One OpenMausBot browser profile, **Social** (Built-in), shared by S2 Publisher and S3 Community Manager (bot Browser tab). Owner signs in once: LinkedIn (Mohammad Riaz, admin of the Auratel page; bots act only as the page), Instagram, YouTube Studio (Auratel channel only); X and Reddit when their accounts exist. Bot never types passwords, OTPs or CAPTCHAs.
 - Google refuses sign-in in the automated browser; for YouTube Studio the profile uses **My Chrome** (owner's Chrome with remote debugging) if the built-in sign-in fails.
 - File uploads: the browser driver takes absolute paths (`server/browser/cdp/files.ts`), so media goes straight from `content-pack/schedule/`. No media host.
 - Signed-in sites and Sign out are under Settings → Browser profiles.

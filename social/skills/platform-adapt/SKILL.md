@@ -5,7 +5,7 @@ description: Add the day's X and Reddit items to the run sheet, written from tha
 
 # Platform adapt (X and Reddit)
 
-1. Read `C:\Users\mas20\Social\days\<date>\run_sheet.json`. If `approved.json` exists in that folder, stop: the owner already approved this sheet; tell S0.
+1. If the team brief says X and Reddit are not live yet, stop and tell S0. Read `C:\Users\mas20\Social\days\<date>\run_sheet.json`. If `approved.json` exists in that folder, stop: the owner already approved this sheet; tell S0.
 2. Source: each `linkedin` item (the planner's main post of the day). Skip any source that already has `<id>-x` / `<id>-rd` items.
 3. Add new items to the end of `items` (never edit or remove existing ones). Same fields as the others: `id, platform, time, title, files, captions_file, caption, first_comment, note, make, needs_confirm`, plus `subreddit` on Reddit items.
 

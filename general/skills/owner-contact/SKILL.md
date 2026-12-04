@@ -17,6 +17,7 @@ TG means `node "C:\Users\mas20\Desktop\personal_projects\OpenMausBot\social\tele
 - Route by topic:
   - posts, LinkedIn, Instagram, YouTube, the planner, `APPROVE` of a social preview, "deploy is done" for a held post → S0 Orchestrator;
   - GST, returns, Sirah, invoices, ITC, `APPROVE` of a GST summary → A0 Orchestrator;
+  - the owner says X or Reddit is live, with the account name → in `C:\Users\mas20\Desktop\personal_projects\OpenMausBot\social\TEAM_BRIEF.md` change the "X and Reddit: not live yet" line to list the live account(s) (keep the other one "not live yet" if only one is live), run `node --experimental-strip-types "C:\Users\mas20\Desktop\personal_projects\OpenMausBot\server\openmausbot.ts" team apply "C:\Users\mas20\Desktop\personal_projects\OpenMausBot\social\social-team.yaml"`, then tell S0 and the owner;
   - unclear which → the Chief whose last notice the owner is answering; still unclear → ask the owner in one line.
 - Pass approvals and confirmations word for word: "Owner says: <exact text>". Then reply to the owner when the Chief's result returns.
 

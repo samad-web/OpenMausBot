@@ -13,7 +13,7 @@ SHEET and ENGAGE are in the team brief. Today is the India date. "To General" me
    - set `needs_confirm` on an item whose `note` has a precondition ("only after the deploy is confirmed", "re-check the figure", "check the dates"), in a few words;
    - remove an item whose file is missing because it is not made yet (`make: true`), and say so in the preview.
    Never change captions, comments, times or files: they come from the owner's planner.
-3. Hand S1: "Add the X and Reddit items for <today>." and wait for its result.
+3. Only if the brief lists X and Reddit as live: hand S1 "Add the X and Reddit items for <today>." and wait for its result. Otherwise skip this step.
 4. `SHEET check <today>`. A problem you can't fix as above: remove that item and say so in the preview.
 5. `SHEET hash <today>`, then one preview to General:
    - `Photo: <full path>` lines for each item's image (.png/.jpg).

@@ -53,6 +53,7 @@
 ### F3b: Telegram bridge
 - `telegram.test.mjs`: 8 passed (paired-chat filter, offset, chunking, refuse before setup/pairing, photo then text to the paired chat only, missing photo sends nothing, Telegram error surfaced).
 - Not run: live Telegram (needs the owner's bot token and pairing). Logon task not installed: registering it was blocked by the permission check; the owner runs `social/install-telegram-listener.ps1`.
+- Live 2026-12-04: setup, pair (chat linked) and logon task OK; owner's "hi" reached General. Found: General answered in the app, not Telegram (the reply rule was only in the owner-contact skill, which a plain "hi" doesn't load). Fix: rule moved into General's soul. Re-test: General replied with `telegram.mjs send`. A first `pair` run was closed before the code arrived; pairing again worked.
 
 ### Chain of command + Social media management (2026-12-04)
 - Correction to F3 above: `sheet.test.mjs` had 16 tests then (the `waiting` check went into an existing test).

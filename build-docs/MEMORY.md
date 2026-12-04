@@ -56,5 +56,6 @@
 - 2026-12-04 (owner): General (MausBot) is the only bot that talks to the owner; Chiefs S0 and A0 report to General; members to their Chief. Telegram bridge targets MausBot. MausBot switched `computer: local → browser` (local fails on CLI/Telegram-started turns). GST bots fixed the same way (`computer: off`/`browser`).
 - 2026-12-04 (owner): Social team becomes full social media management: all five platforms posting (S1 writes X/Reddit items, S2 posts) and community management (S3: comments, DMs, mentions, shares). Scope change from "no DMs/auto-replies": S3 auto-replies only within a fact list and policy, escalates the rest; replies to inbound only, caps 10/h 40/day comments, 6/h 20/day DMs per platform.
 - Claude bots crash (exit 0xC0000409) when ~4 start at once on this laptop; Chiefs start at most 2 at a time.
-- Open (owner only): Telegram token + pairing + listener install; "Social" browser profile shared by S2 and S3 with five sign-ins; r/Auratel must exist for Reddit posts.
+- 2026-12-04: Telegram live (@jaeliobot, paired, logon task running). Rules a bot must follow on every message go in its soul, not a skill: a skill is loaded only when the bot thinks it applies.
+- Open (owner only): "Social" browser profile shared by S2 and S3 with five sign-ins; r/Auratel must exist for Reddit posts.
 - 2026-12-04 (owner): film episodes 2–8 (YouTube 17 Dec … 28 Jan) aren't made yet; the owner tells General when they are. Until then their sheet items fail "not made yet" and S0 drops them from the day sheet.

@@ -176,3 +176,47 @@ test("dates must be YYYY-MM-DD, so no path can escape the data folder", () => {
   const f = fixture();
   assert.throws(() => f.call("build", [], "../../etc"), /YYYY-MM-DD/);
 });
+
+test("check: Reddit items need a 1-300 character title and a bare subreddit name", () => {
+  const f = fixture();
+  const sheet = buildWithoutUnmadeVideo(f);
+  sheet.items.push({ ...sheet.items[0], id: "a-rd", platform: "reddit", first_comment: "", files: [], title: "", subreddit: "r/sales" });
+  writeFileSync(f.sheetFile, JSON.stringify(sheet));
+  const problems = f.call("check").problems.join("\n");
+  assert.match(problems, /a-rd: Reddit title/);
+  assert.match(problems, /a-rd: Reddit subreddit/);
+  sheet.items.at(-1).title = "How to answer 'it's a bit expensive'";
+  sheet.items.at(-1).subreddit = "Auratel";
+  writeFileSync(f.sheetFile, JSON.stringify(sheet));
+  assert.deepEqual(f.call("check").problems, []);
+});
+
+test("check: X posts are capped at 280 characters", () => {
+  const f = fixture();
+  const sheet = buildWithoutUnmadeVideo(f);
+  sheet.items.push({ ...sheet.items[0], id: "a-x", platform: "x", first_comment: "", caption: "x".repeat(281) });
+  writeFileSync(f.sheetFile, JSON.stringify(sheet));
+  assert.match(f.call("check").problems.join("\n"), /a-x: caption is 281, over 280/);
+});
+
+test("check: Instagram and YouTube need media; Instagram allows at most 30 hashtags", () => {
+  const f = fixture();
+  const sheet = buildWithoutUnmadeVideo(f);
+  sheet.items[1].files = [];
+  sheet.items[1].caption = Array.from({ length: 31 }, (_, i) => `#tag${i}`).join(" ");
+  writeFileSync(f.sheetFile, JSON.stringify(sheet));
+  const problems = f.call("check").problems.join("\n");
+  assert.match(problems, /a-ig: instagram needs an image or video/);
+  assert.match(problems, /a-ig: more than 30 hashtags/);
+});
+
+test("check: the YouTube title is the planner title without its 'YouTube ·' label, at most 100 characters", () => {
+  const f = fixture();
+  const sheet = buildWithoutUnmadeVideo(f);
+  sheet.items.push({ ...sheet.items[1], id: "a-yt", platform: "youtube", title: `YouTube · ${"t".repeat(100)}` });
+  writeFileSync(f.sheetFile, JSON.stringify(sheet));
+  assert.deepEqual(f.call("check").problems, []);
+  sheet.items.at(-1).title = `YouTube Short · ${"t".repeat(101)}`;
+  writeFileSync(f.sheetFile, JSON.stringify(sheet));
+  assert.match(f.call("check").problems.join("\n"), /a-yt: YouTube title over 100/);
+});

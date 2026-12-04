@@ -7,7 +7,8 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const PLATFORMS = { li: "linkedin", ig: "instagram", yt: "youtube" };
-const CAPTION_LIMIT = { linkedin: 3000, instagram: 2200, youtube: 5000 };
+const CAPTION_LIMIT = { linkedin: 3000, instagram: 2200, youtube: 5000, x: 280, reddit: 40000 }; // shortcut: X weighs links as 23 and some characters as 2; counted here as plain characters, upgrade if X refuses a post
+const NEEDS_MEDIA = new Set(["instagram", "youtube"]);
 const COMMENT_LIMIT = 1250; // LinkedIn's comment limit
 const LATE_MINUTES = 180;
 const STEPS = ["post", "comment", "failed", "missed"];
@@ -55,6 +56,8 @@ export function buildItems(posts, date, pack) {
   });
 }
 
+export const videoTitle = (title) => String(title).replace(/^YouTube( Short)? · /, "");
+
 export function check(items) {
   const problems = [];
   const ids = new Set();
@@ -70,7 +73,15 @@ export function check(items) {
     if (size > CAPTION_LIMIT[it.platform]) problems.push(`${at} caption is ${size}, over ${CAPTION_LIMIT[it.platform]}`);
     if ([...it.first_comment].length > COMMENT_LIMIT) problems.push(`${at} first comment over ${COMMENT_LIMIT} characters`);
     if (it.first_comment && it.platform !== "linkedin") problems.push(`${at} first comment is only for LinkedIn`);
-    for (const f of it.files) if (!existsSync(f)) problems.push(`${at} file missing: ${f}${it.make ? " (not made yet)" : ""}`);
+    const files = Array.isArray(it.files) ? it.files : [];
+    if (NEEDS_MEDIA.has(it.platform) && !files.length) problems.push(`${at} ${it.platform} needs an image or video`);
+    for (const f of files) if (!existsSync(f)) problems.push(`${at} file missing: ${f}${it.make ? " (not made yet)" : ""}`);
+    if (it.platform === "youtube" && [...videoTitle(it.title)].length > 100) problems.push(`${at} YouTube title over 100 characters`);
+    if (it.platform === "instagram" && (it.caption.match(/#[\p{L}\p{N}_]+/gu) ?? []).length > 30) problems.push(`${at} more than 30 hashtags`);
+    if (it.platform === "reddit") {
+      if (!it.title?.trim() || [...it.title].length > 300) problems.push(`${at} Reddit title must be 1-300 characters`);
+      if (!/^[A-Za-z0-9_]{3,21}$/.test(it.subreddit ?? "")) problems.push(`${at} Reddit subreddit name missing or invalid (no r/)`);
+    }
   }
   return problems;
 }

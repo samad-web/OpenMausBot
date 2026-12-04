@@ -12,19 +12,49 @@ teams:
 bots:
   - name: S0 Orchestrator
     title: Orchestrator
-    description: The owner's only contact. Plans the day from the planner, gets approval, hands work to the team, reports.
+    description: Chief of the Social team. Plans the day from the planner, gets the owner's approval through General, hands work to the team, reports to General.
     chief: true
     soul: { file: souls/S0_orchestrator.md }
     skills:
       - { file: skills/daily-run-sheet/SKILL.md, enabled: true }
     approval: full
     browser: false
+  - name: S1 Copywriter
+    title: Copywriter
+    description: Writes the day's X and Reddit posts from the planner's posts and adds them to the run sheet before approval.
+    soul: { file: souls/S1_copywriter.md }
+    skills:
+      - { file: skills/platform-adapt/SKILL.md, enabled: true }
+    approval: full
+    browser: false
   - name: S2 Publisher
     title: Publisher
-    description: Posts approved items in its own signed-in browser and records the results.
+    description: Posts approved items on LinkedIn, Instagram, YouTube, X and Reddit in the signed-in browser and records the results.
     soul: { file: souls/S2_publisher.md }
     approval: full
     computer: browser
     browser: true
     skills:
       - { file: skills/linkedin-post-first-comment/SKILL.md, enabled: true }
+      - { file: skills/publish-instagram/SKILL.md, enabled: true }
+      - { file: skills/publish-youtube/SKILL.md, enabled: true }
+      - { file: skills/publish-x/SKILL.md, enabled: true }
+      - { file: skills/publish-reddit/SKILL.md, enabled: true }
+  - name: S3 Community Manager
+    title: Community Manager
+    description: Comments, DMs, mentions, tags and shares on every platform. Replies within its policy, captures leads, escalates the rest to S0.
+    soul: { file: souls/S3_community.md }
+    approval: full
+    computer: browser
+    browser: true
+    skills:
+      - { file: skills/community-manager/SKILL.md, enabled: true }
+  - name: S5 Designer
+    title: Designer
+    description: New Auratel posters from the content pack's coded templates, rendered to PNG.
+    soul: { file: souls/S5_designer.md }
+    cwd: 'C:\Users\mas20\Desktop\personal_projects\sellbird\build-docs\content-pack'
+    skills:
+      - { file: skills/auratel-poster/SKILL.md, enabled: true }
+    approval: full
+    browser: false

@@ -53,3 +53,13 @@
 ### F3b: Telegram bridge
 - `telegram.test.mjs`: 8 passed (paired-chat filter, offset, chunking, refuse before setup/pairing, photo then text to the paired chat only, missing photo sends nothing, Telegram error surfaced).
 - Not run: live Telegram (needs the owner's bot token and pairing). Logon task not installed: registering it was blocked by the permission check; the owner runs `social/install-telegram-listener.ps1`.
+
+### Chain of command + Social media management (2026-12-04)
+- Correction to F3 above: `sheet.test.mjs` had 16 tests then (the `waiting` check went into an existing test).
+- `sheet.test.mjs` +4 (Reddit title/subreddit, X 280, IG/YT need media + IG ≤ 30 hashtags, YouTube title without its label ≤ 100): 20 passed. `engage.test.mjs`: 5 passed. `telegram.test.mjs`: 8 passed. Lint clean.
+- All three team files applied; `--check` → No changes for each.
+- Found: MausBot `computer: local` → every CLI/Telegram turn failed ("Only the OpenMausBot app on this computer can let a bot use it"); set to `browser`. GST bots had the same setting; fixed.
+- Live connection check (General → S0, A0 → every member): Social 4/4 answered (work threads "@S0 Orchestrator · …" exist); GST 6/10 first time. A1, A2, A9 crashed (claude exit 3221226505) when started together; retried one at a time → all answered. A8: Grok Build signed out (owner).
+- Live rehearsal 2026-12-07: S0 → S1 added `obj2-x` (12:00) and `obj2-rd` (18:00, r/Auratel) → `SHEET check` clean, hash 6f31aa6e61e5 → preview to General → General's Telegram send failed (not set up) → preview in the app chat.
+- Automations verified in `routines.json`: Post 09:30/12:00/13:00/18:00/19:00/20:00 (S2), Community sweep cron `0 9-21 * * *` (S3), morning 07:30 + digest 21:00 (S0).
+- Not run: any live post, reply or DM (no platform sign-ins yet); Telegram live.

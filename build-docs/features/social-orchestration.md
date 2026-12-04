@@ -8,7 +8,7 @@ Each morning, turn the content plan into today's exact actions, get one owner ap
    - Each post's `note` is split into: done by the bot (e.g. add .srt, playlist), done by the owner (@mentions/tags, pins, collaborators, Story link stickers, end screens, cover frame), and preconditions ("only after the deploy is confirmed", "re-check the ₹799 figure"). A post with an unmet precondition is held until the owner confirms it.
    - `make: true` posts (YouTube episodes still to film) are skipped unless their file exists; the owner is told the day before.
 2. S0 writes `days/<date>/run_sheet.json` (one item per platform post) and hands it to S1.
-3. S1 fills each item per platform (`platform-style-guide`): length limits, hashtags, X thread split, Reddit title (subreddit rules + flair are checked by S2 on the submit page), YouTube title ≤100 / description ≤5000 bytes, LinkedIn first comment. Flags anything it cannot meet.
+3. S1 fills each item per platform (`platform-style-guide`): length limits, hashtags, X thread split, Reddit title (S1 adds X and Reddit items; subreddit rules + flair are checked by S2 on the submit page), YouTube title ≤100 / description ≤5000 bytes, LinkedIn first comment. Flags anything it cannot meet.
 4. S0 validates the sheet (script: schema, limits, every media file exists, slots in the future), computes its hash and sends the owner a preview: each post as it will appear + `APPROVE <hash>`.
 5. Owner replies `APPROVE <hash>` (or edits). No approval by the first slot → that slot posts nothing; S0 reminds once.
 6. S2's slot routines at the planner's own times (09:30, 12:00, 13:00, 18:00, 19:00, 20:00 IST) publish the due items (see `linkedin-first-comment.md`, `social-publishing.md`). Nothing due → NOTHING NEW, no posts.

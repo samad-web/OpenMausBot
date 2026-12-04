@@ -81,18 +81,17 @@ Each: implement → tests mapped to acceptance criteria → affected suites → 
 - Public fork: the content plan, media and account details are git-ignored.
 
 ## Team
-| ID | Bot | Writes to socials | Skills | Phase |
-|---|---|---|---|---|
-| S0 | Orchestrator (Chief); the owner's only contact, in the app and on Telegram | no | `daily-run-sheet`, `telegram` | 1 |
-| S1 | Copywriter | no | `platform-style-guide` | 1 |
-| S2 | Publisher | yes, only bot with the signed-in browser | `linkedin-post-first-comment`, `publish-x`, `publish-reddit`, `publish-instagram`, `publish-youtube` | 1 (LinkedIn), 2 (X, Reddit), 3 (IG, YT) |
-| S5 | Designer | no | `auratel-poster` (new poster = copy a `src/` template, follow the 5-zone anatomy and restraint rule, `node render.mjs <name> 2`, fix any fit/font warning; owner approves before it enters the planner) | 1 |
-| S3 | Community Manager | no (drafts replies for approval, posted from the one disclosed brand account) | `reply-drafting` | 4 |
-| S4 | Analyst | no | `weekly-report` | 4 |
+General (the MausBot bot) is the owner's only contact, on Telegram, and is in charge of GST and Social (`features/chain-of-command.md`).
 
-Not built, and why: a bot per platform (one Publisher with one skill per platform keeps write access in one place); a video generator (videos come from the owner's content).
+| ID | Bot | Acts on platforms | Skills |
+|---|---|---|---|
+| S0 | Orchestrator (Chief, reports to General) | no | `daily-run-sheet` |
+| S1 | Copywriter | no (writes X/Reddit items into the sheet before approval) | `platform-adapt` |
+| S2 | Publisher | posts approved items, shared signed-in browser | `linkedin-post-first-comment`, `publish-instagram`, `publish-youtube`, `publish-x`, `publish-reddit` |
+| S3 | Community Manager | replies, DMs, reactions within its policy, shared signed-in browser | `community-manager` |
+| S5 | Designer | no (renders posters with the content pack's `render.mjs`) | `auratel-poster` |
 
-Only S0 talks to the owner (owner, 2026-12-04): every other bot reports to S0, and S0 asks every question and hands out the work.
+Not built, and why: a bot per platform (one Publisher keeps posting in one place); S4 Analyst (evening digest covers it for now); a video generator (videos come from the owner's content).
 
 Reddit: one disclosed brand account (plus the founder's own account if wanted), r/Auratel, posts in relevant subreddits only where their rules allow it.
 
@@ -102,9 +101,9 @@ Reddit: one disclosed brand account (plus the founder's own account if wanted), 
 | 1 | Browser profile and sign-ins | `features/social-connectors.md` | owner signs in once |
 | 2 | LinkedIn post + first comment | `features/linkedin-first-comment.md` | 1 |
 | 3 | Daily orchestration (planner → run sheet → approval → slots → digest) | `features/social-orchestration.md` | 2 |
-| 3b | Telegram link to S0 | `features/telegram-bridge.md` | 3 |
+| 3b | Telegram link to General + chain of command | `features/telegram-bridge.md`, `features/chain-of-command.md` | 3 |
 | 4 | Instagram, YouTube, X, Reddit publishing | `features/social-publishing.md` | 1, 3 |
-| 5 | Community replies + weekly report | to write after 4 | 4 |
+| 5 | Community management (comments, DMs, mentions, shares) | `features/community-management.md` | 4 |
 
 ## Build order
 1 → 2 (tested on a throwaway post, deleted after) → 3 → 3b → 4 (Instagram, YouTube, then X, Reddit) → 5.
